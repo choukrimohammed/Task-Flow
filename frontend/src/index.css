@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  body {
+    @apply bg-surface text-ink font-sans text-[14px];
+  }
+  * {
+    @apply border-slate-200/80;
+  }
+  h1, h2, h3 {
+    @apply tracking-[-0.02em];
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/40 ring-offset-1;
+  }
+}
+
+@layer components {
+  .tf-panel {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .tf-input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 transition-colors;
+  }
+  .tf-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 transition-all;
+  }
+  .tf-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+}
+
+.tf-compact .tf-row {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+@keyframes tf-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.tf-skeleton {
+  @apply rounded-lg bg-slate-100;
+  animation: tf-pulse 1.4s ease-in-out infinite;
+}
+
+.tf-compact .tf-panel {
+  @apply p-4;
+}
+
+:root {
+  --tf-sidebar-width: 218px;
+  --tf-surface: 251 252 254;
+  --tf-ink: 15 23 42;
+  --tf-panel: 255 255 255;
+  --tf-muted: 100 116 139;
+  --tf-border: 226 232 240;
+  --tf-soft: 241 245 249;
+  --tf-skeleton: 226 232 240;
+  --tf-brand-50: 239 244 255;
+  --tf-brand-100: 219 230 255;
+  --tf-brand-200: 191 210 255;
+  --tf-brand-500: 40 106 248;
+  --tf-brand-600: 26 96 253;
+  --tf-brand-700: 21 80 219;
+}
+
+html[data-accent='violet'] {
+  --tf-brand-50: 245 243 255;
+  --tf-brand-100: 237 233 254;
+  --tf-brand-200: 221 214 254;
+  --tf-brand-500: 139 92 246;
+  --tf-brand-600: 124 58 237;
+  --tf-brand-700: 109 40 217;
+}
+html[data-accent='emerald'] {
+  --tf-brand-50: 236 253 245;
+  --tf-brand-100: 209 250 229;
+  --tf-brand-200: 167 243 208;
+  --tf-brand-500: 16 185 129;
+  --tf-brand-600: 5 150 105;
+  --tf-brand-700: 4 120 87;
+}
+html[data-accent='rose'] {
+  --tf-brand-50: 255 241 242;
+  --tf-brand-100: 255 228 230;
+  --tf-brand-200: 254 205 211;
+  --tf-brand-300: 252 160 170;
+  --tf-brand-400: 251 113 137;
+  --tf-brand-500: 244 63 94;
+  --tf-brand-600: 225 29 72;
+  --tf-brand-700: 190 18 60;
+  --tf-brand-800: 169 11 34;
+  --tf-brand-900: 132 5 68;
+}
+
+html[data-accent='emerald'] {
+  --tf-brand-50: 236 253 245;
+  --tf-brand-100: 209 250 229;
+  --tf-brand-200: 167 243 208;
+  --tf-brand-300: 99 224 172;
+  --tf-brand-400: 21 179 95;
+  --tf-brand-500: 16 185 129;
+  --tf-brand-600: 5 150 105;
+  --tf-brand-700: 4 120 87;
+  --tf-brand-800: 3 94 56;
+  --tf-brand-900: 0 65 27;
+}
+
+.dark {
+  --tf-surface: 11 18 32;
+  --tf-ink: 232 238 251;
+  --tf-panel: 17 27 46;
+  --tf-muted: 148 164 196;
+  --tf-border: 36 52 78;
+  --tf-soft: 23 35 58;
+  --tf-skeleton: 30 45 72;
+}
+.dark [class*='bg-[#e9effd]'] { background-color: #162747 !important; }
+.dark [class*='bg-[#d9e4fb]'] { border-color: #243a63 !important; }
+.dark [class*='bg-[#eafaee]'] { background-color: #123029 !important; }
+.dark [class*='bg-[#fdf3e5]'] { background-color: #322719 !important; }
+.dark [class*='bg-[#fdeaeb]'] { background-color: #351e2a !important; }
+.dark .bg-white { background-color: rgb(var(--tf-panel)); }
+.dark .bg-surface { background-color: rgb(var(--tf-surface)); }
+.dark .bg-slate-50 { background-color: rgb(var(--tf-soft)); }
+.dark .bg-brand-50 { background-color: rgb(var(--tf-brand-700) / 0.28); }
+.dark .bg-emerald-50 { background-color: rgb(6 78 59 / 0.5); }
+.dark .bg-amber-50 { background-color: rgb(69 46 8 / 0.5); }
+.dark .bg-rose-50 { background-color: rgb(76 19 32 / 0.5); }
+.dark .bg-indigo-50 { background-color: rgb(30 38 92 / 0.5); }
+.dark .text-brand-700 { color: rgb(var(--tf-brand-200)); }
+.dark .bg-slate-100, .dark .tf-skeleton { background-color: rgb(var(--tf-skeleton)); }
+.dark .border-slate-100, .dark .border-slate-200, .dark .border-slate-200\/80 {
+  border-color: rgb(var(--tf-border));
+}
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--tf-border));
+}
+.dark .text-slate-900, .dark .text-slate-800, .dark .text-slate-700 {
+  color: rgb(var(--tf-ink));
+}
+.dark .text-slate-600, .dark .text-slate-500 { color: rgb(var(--tf-muted)); }
+.dark .text-slate-400 { color: #7c8fb2; }
+.dark .tf-panel, .dark .tf-input, .dark .tf-btn-ghost {
+  background-color: rgb(var(--tf-panel));
+  border-color: rgb(var(--tf-border));
+  color: rgb(var(--tf-ink));
+}
+.dark .tf-btn-ghost:hover { background-color: rgb(var(--tf-soft)); }
+.dark .tf-input::placeholder { color: #6f82a6; }
+.dark ::selection { background-color: rgb(var(--tf-brand-700)); color: #fff; }
+
+.tf-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 5;
+}
+.tf-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+.tf-resize-handle:hover::after,
+.tf-resize-handle[data-dragging='true']::after {
+  background: rgb(var(--tf-brand-500) / 0.7);
+}
+.tf-resizing { cursor: col-resize; user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
