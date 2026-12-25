@@ -2,9 +2,9 @@ import type { TaskPriority, TaskStatus } from '../api/types'
 import { priorityLabel, statusLabel } from '../utils/format'
 
 const statusStyles: Record<TaskStatus, string> = {
-  todo: 'bg-slate-100 text-slate-700',
-  in_progress: 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100',
-  done: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-100',
+  todo: 'bg-slate-200 text-slate-800',
+  in_progress: 'bg-blue-100 text-blue-800 ring-1 ring-inset ring-blue-200',
+  done: 'bg-emerald-100 text-emerald-800 ring-1 ring-inset ring-emerald-200',
 }
 
 const priorityStyles: Record<TaskPriority, string> = {

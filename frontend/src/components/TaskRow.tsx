@@ -19,14 +19,14 @@ interface Props {
 
 const nextStatus: Record<TaskStatus, TaskStatus> = { todo: 'in_progress', in_progress: 'done', done: 'todo' }
 const statusDot: Record<TaskStatus, string> = {
-  todo: 'border-slate-300 bg-white hover:border-slate-400',
-  in_progress: 'border-brand-500 bg-brand-500 hover:bg-brand-600',
-  done: 'border-emerald-500 bg-emerald-500 hover:bg-emerald-600',
+  todo: 'border-slate-400 bg-white hover:border-slate-500',
+  in_progress: 'border-brand-600 bg-brand-100 hover:bg-brand-200',
+  done: 'border-emerald-600 bg-emerald-100 hover:bg-emerald-200',
 }
 const statusRing: Record<TaskStatus, string> = {
-  todo: 'ring-slate-200',
-  in_progress: 'ring-brand-100',
-  done: 'ring-emerald-100',
+  todo: 'ring-slate-300',
+  in_progress: 'ring-brand-200',
+  done: 'ring-emerald-200',
 }
 
 export default function TaskRow({ task, projects, showProject = false, compact = false, onStatusChange, onPriorityChange, onEdit, onDelete, onOpen, selected }: Props) {
