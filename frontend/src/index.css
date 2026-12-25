@@ -92,7 +92,7 @@
   --tf-ink: 34 36 42;
   --tf-panel: 255 255 255;
   --tf-muted: 114 118 128;
-  --tf-border: 230 230 234;
+  --tf-border: 237 234 233; /* Asana light-gray divider */
   --tf-soft: 245 245 247;
   --tf-skeleton: 232 233 237;
   --tf-sidebar-bg: 247 247 248;
