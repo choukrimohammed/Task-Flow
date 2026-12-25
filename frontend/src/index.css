@@ -5,16 +5,17 @@
 @layer base {
   html {
     @apply antialiased;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-feature-settings: 'cv01', 'cv11', 'ss03';
   }
   body {
-    @apply bg-surface text-ink font-sans text-[14px];
+    @apply bg-surface text-ink font-sans text-[13px];
+    font-variation-settings: 'opsz' auto;
   }
   * {
-    @apply border-slate-200/80;
+    @apply border-slate-200/70;
   }
   h1, h2, h3 {
-    @apply tracking-[-0.02em];
+    @apply tracking-[-0.016em];
   }
   ::selection {
     @apply bg-brand-100 text-brand-700;
@@ -26,16 +27,27 @@
 
 @layer components {
   .tf-panel {
-    @apply rounded-xl border border-slate-200/80 bg-white shadow-card;
+    @apply rounded-xl border bg-white;
+    border-color: rgb(var(--tf-border) / 0.72);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(15 23 42 / 0.03);
   }
   .tf-input {
-    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 transition-colors;
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 transition-colors;
   }
   .tf-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 transition-all;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-3.5 py-2 text-[13px] font-medium text-white hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 transition-all;
   }
   .tf-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors;
+  }
+  .tf-kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border px-1 font-sans text-[11px] font-medium leading-none;
+    background-color: rgb(var(--tf-soft));
+    border-color: rgb(var(--tf-border));
+    color: rgb(var(--tf-muted));
+  }
+  .tf-row {
+    @apply min-h-[38px];
   }
 }
 
@@ -76,13 +88,18 @@
 
 :root {
   --tf-sidebar-width: 218px;
-  --tf-surface: 251 252 254;
-  --tf-ink: 15 23 42;
+  --tf-surface: 250 250 251;
+  --tf-ink: 34 36 42;
   --tf-panel: 255 255 255;
-  --tf-muted: 100 116 139;
-  --tf-border: 226 232 240;
-  --tf-soft: 241 245 249;
-  --tf-skeleton: 226 232 240;
+  --tf-muted: 114 118 128;
+  --tf-border: 230 230 234;
+  --tf-soft: 245 245 247;
+  --tf-skeleton: 232 233 237;
+  --tf-sidebar-bg: 247 247 248;
+  --tf-sidebar-ink: 44 46 53;
+  --tf-sidebar-muted: 118 122 132;
+  --tf-sidebar-active: 235 235 239;
+  --tf-sidebar-border: 232 232 236;
   --tf-brand-50: 239 244 255;
   --tf-brand-100: 219 230 255;
   --tf-brand-200: 191 210 255;
@@ -134,13 +151,28 @@ html[data-accent='emerald'] {
 }
 
 .dark {
-  --tf-surface: 11 18 32;
-  --tf-ink: 232 238 251;
-  --tf-panel: 17 27 46;
-  --tf-muted: 148 164 196;
-  --tf-border: 36 52 78;
-  --tf-soft: 23 35 58;
-  --tf-skeleton: 30 45 72;
+  --tf-surface: 17 18 20;
+  --tf-ink: 232 233 236;
+  --tf-panel: 24 25 28;
+  --tf-muted: 142 145 154;
+  --tf-border: 40 42 47;
+  --tf-soft: 31 32 36;
+  --tf-skeleton: 37 39 44;
+  --tf-sidebar-bg: 20 21 23;
+  --tf-sidebar-ink: 224 226 231;
+  --tf-sidebar-muted: 132 136 145;
+  --tf-sidebar-active: 36 37 41;
+  --tf-sidebar-border: 39 40 45;
+}
+.tf-sidebar {
+  background-color: rgb(var(--tf-sidebar-bg));
+  color: rgb(var(--tf-sidebar-ink));
+  border-right: 1px solid rgb(var(--tf-sidebar-border));
+}
+.tf-sidebar .tf-sidebar-muted { color: rgb(var(--tf-sidebar-muted)); }
+.tf-sidebar .tf-sidebar-active { background-color: rgb(var(--tf-sidebar-active)); }
+.dark .tf-panel {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.2);
 }
 .dark [class*='bg-[#e9effd]'] { background-color: #162747 !important; }
 .dark [class*='bg-[#d9e4fb]'] { border-color: #243a63 !important; }

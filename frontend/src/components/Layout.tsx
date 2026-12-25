@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import {
+  BarChart3, Bell, CheckCircle2, CircleDot, Command, FolderKanban, Inbox,
+  LayoutDashboard, ListTodo, Menu, Moon, PanelLeft, Search, Settings,
+  Sun, X, Bookmark, CalendarDays,
+} from 'lucide-react'
 import { api } from '../api/client'
 import type { Task } from '../api/types'
 import { DATA_CHANGED_EVENT, QUICK_CAPTURE_EVENT, TOGGLE_THEME_EVENT, openTask } from '../events'
@@ -10,51 +15,14 @@ import CommandPalette from './CommandPalette'
 import QuickCapture from './QuickCapture'
 import TaskDetailDrawer from './TaskDetailDrawer'
 
-type IconProps = { className?: string }
-
-function DashboardIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.25" /><rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.25" /><rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.25" /><rect x="13.75" y="13.75" width="6.5" height="6.5" rx="1.25" /></svg>
-}
-function ProjectsIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 7.5A1.75 1.75 0 0 1 5.5 5.75h3.38c.46 0 .9.18 1.23.51l.88.88c.33.33.77.51 1.23.51h6.28a1.75 1.75 0 0 1 1.75 1.75v7.85a1.75 1.75 0 0 1-1.75 1.75H5.5a1.75 1.75 0 0 1-1.75-1.75V7.5Z" /></svg>
-}
-function TasksIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75h11.25M9 12h11.25M9 17.25h11.25M4.5 6.75l.75.75 1.5-1.5M4.5 12l.75.75 1.5-1.5M4.5 17.25l.75.75 1.5-1.5" /></svg>
-}
-function AnalyticsIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5h15M7.5 16.5v-5.25M12 16.5V6.75M16.5 16.5v-3" /></svg>
-}
-function SettingsIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 4.5h3l.45 1.8a5.98 5.98 0 0 1 1.56.9l1.77-.57 1.5 2.6-1.32 1.32c.06.3.09.61.09.93 0 .32-.03.63-.09.93l1.32 1.32-1.5 2.6-1.77-.57c-.48.38-1 .68-1.56.9l-.45 1.8h-3l-.45-1.8a5.98 5.98 0 0 1-1.56-.9l-1.77.57-1.5-2.6 1.32-1.32A6.1 6.1 0 0 1 6.45 12c0-.32.03-.63.09-.93L5.22 9.75l1.5-2.6 1.77.57c.48-.38 1-.68 1.56-.9l.45-1.8Z" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 14.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" /></svg>
-}
-function MenuIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15" /></svg>
-}
-function CloseIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6 6 18" /></svg>
-}
-function SearchIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35m1.1-5.4a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" /></svg>
-}
-function BellIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M14.25 18.75a2.25 2.25 0 0 1-4.5 0m9-1.5H5.25a1.5 1.5 0 0 1-1.2-2.4l1.2-1.6V9.75a6.75 6.75 0 1 1 13.5 0v3.5l1.2 1.6a1.5 1.5 0 0 1-1.2 2.4Z" /></svg>
-}
-function PanelIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.75" y="4.5" width="16.5" height="15" rx="2" /><path strokeLinecap="round" d="M9.75 4.5v15" /></svg>
-}
-function SunIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path strokeLinecap="round" d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg>
-}
-function MoonIcon({ className }: IconProps) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.5A8.5 8.5 0 0 1 9.5 3.75a8.5 8.5 0 1 0 10.75 10.75Z" /></svg>
-}
-
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: DashboardIcon, end: true, section: 'Workspace', key: 'd' },
-  { to: '/projects', label: 'Projects', icon: ProjectsIcon, end: false, section: 'Workspace', key: 'p' },
-  { to: '/tasks', label: 'Tasks', icon: TasksIcon, end: false, section: 'Workspace', key: 't' },
-  { to: '/analytics', label: 'Analytics', icon: AnalyticsIcon, end: false, section: 'Insights', key: 'a' },
-  { to: '/settings', label: 'Settings', icon: SettingsIcon, end: false, section: 'Insights', key: 's' },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true, section: 'Workspace', key: 'd' },
+  { to: '/inbox', label: 'Inbox', icon: Inbox, end: false, section: 'Workspace', key: 'i' },
+  { to: '/today', label: 'Today', icon: CalendarDays, end: false, section: 'Workspace', key: 'y' },
+  { to: '/projects', label: 'Projects', icon: FolderKanban, end: false, section: 'Workspace', key: 'p' },
+  { to: '/tasks', label: 'Tasks', icon: ListTodo, end: false, section: 'Workspace', key: 't' },
+  { to: '/analytics', label: 'Analytics', icon: BarChart3, end: false, section: 'Insights', key: 'a' },
+  { to: '/settings', label: 'Settings', icon: Settings, end: false, section: 'Insights', key: 's' },
 ]
 
 const pageMeta: Record<string, { title: string; subtitle: string }> = {
@@ -240,7 +208,7 @@ export default function Layout() {
           <div ref={shortcutsRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-lift" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900">Keyboard shortcuts</h3>
-              <button onClick={() => setShortcutsOpen(false)} aria-label="Close shortcuts" className="text-slate-400 hover:text-slate-600"><CloseIcon className="h-4 w-4" /></button>
+              <button onClick={() => setShortcutsOpen(false)} aria-label="Close shortcuts" className="text-slate-400 hover:text-slate-600"><X className="h-4 w-4" /></button>
             </div>
             <dl className="mt-4 divide-y divide-slate-100 text-xs">
               {shortcutRows.map(([label, keys]) => (
@@ -266,7 +234,7 @@ export default function Layout() {
               </div>
               {(!collapsed || mobileOpen) && <div><div className="text-lg font-semibold tracking-tight">TaskFlow</div><div className="text-[11px] text-slate-400">Work, organized</div></div>}
             </Link>
-            <button className="lg:hidden rounded-md p-2 text-slate-300 hover:bg-white/10" onClick={() => setMobileOpen(false)} aria-label="Close sidebar"><CloseIcon className="h-5 w-5" /></button>
+            <button className="lg:hidden rounded-md p-2 text-slate-300 hover:bg-white/10" onClick={() => setMobileOpen(false)} aria-label="Close sidebar"><X className="h-5 w-5" /></button>
           </div>
 
           <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto scrollbar-thin">
@@ -311,8 +279,8 @@ export default function Layout() {
       <div className={`transition-[padding] duration-200 ease-snappy ${collapsed ? 'lg:pl-[76px]' : 'lg:pl-[var(--tf-sidebar-width)]'}`}>
         <header className="sticky top-0 z-20 bg-surface border-b border-slate-200/70">
           <div className="flex h-12 items-center gap-3 px-4 sm:px-6 lg:px-8">
-            <button className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-white border border-slate-200" onClick={() => setMobileOpen(true)} aria-label="Open menu"><MenuIcon className="h-5 w-5" /></button>
-            <button onClick={toggleSidebar} className="hidden lg:flex rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-900 border border-transparent hover:border-slate-200 transition-colors" aria-label="Toggle sidebar" title="Toggle sidebar ( [ )"><PanelIcon className="h-5 w-5" /></button>
+            <button className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-white border border-slate-200" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
+            <button onClick={toggleSidebar} className="hidden lg:flex rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-900 border border-transparent hover:border-slate-200 transition-colors" aria-label="Toggle sidebar" title="Toggle sidebar ( [ )"><PanelLeft className="h-5 w-5" /></button>
             <div className="min-w-0 flex-1">
               <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 truncate">{meta.title}</h1>
               <p className="text-sm text-slate-500 truncate hidden sm:block">{meta.subtitle}</p>
@@ -321,20 +289,20 @@ export default function Layout() {
               <span className="text-base leading-none">+</span> Quick capture <kbd className="ml-1 rounded bg-white/20 px-1 text-[10px]">C</kbd>
             </button>
             <button onClick={() => setPaletteOpen(true)} className="hidden md:flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm hover:border-slate-300 hover:text-slate-700 transition-colors" aria-label="Open command palette">
-              <SearchIcon className="h-4 w-4" />
+              <Search className="h-4 w-4" />
               <span>Search or jump to...</span>
               <kbd className="ml-2 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">Ctrl K</kbd>
             </button>
             <form onSubmit={handleSearch} className="hidden xl:flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm w-52 focus-within:border-brand-500">
-              <SearchIcon className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-slate-400" />
               <input aria-label="Search tasks" className="w-full text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none" placeholder="Filter tasks..." value={search} onChange={e => setSearch(e.target.value)} />
             </form>
             <button onClick={toggleTheme} className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-500 hover:text-slate-700 shadow-sm" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title="Toggle theme (T)">
-              {dark ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
+              {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <div className="relative" data-menu>
               <button className="relative rounded-xl border border-slate-200 bg-white p-2.5 text-slate-500 hover:text-slate-700 shadow-sm" aria-label="Notifications" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen(v => !v); setProfileOpen(false) }}>
-                <BellIcon className="h-5 w-5" />
+                <Bell className="h-5 w-5" />
                 {settings.showNotifications && alerts.length > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-600 ring-2 ring-white" />}
               </button>
               {notificationsOpen && (
