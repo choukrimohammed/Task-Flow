@@ -46,4 +46,6 @@ export const api = {
   updateTask: (id: number, payload: Partial<TaskPayload>) =>
     request<Task>(`/tasks/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteTask: (id: number) => request<void>(`/tasks/${id}`, { method: 'DELETE' }),
+  bulkTask: (payload: { ids: number[]; status?: string; project_id?: number; archived?: boolean }) =>
+    request<void>('/tasks/bulk', { method: 'POST', body: JSON.stringify(payload) }),
 }

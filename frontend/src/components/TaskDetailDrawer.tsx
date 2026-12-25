@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api/client'
-import type { Project, Task, TaskPriority, TaskStatus } from '../api/types'
+import type { Project, Task, TaskPayload, TaskPriority, TaskStatus } from '../api/types'
 import { DATA_CHANGED_EVENT, emitDataChanged, OPEN_TASK_EVENT } from '../events'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { formatDate, isOverdue } from '../utils/format'
@@ -68,7 +68,7 @@ export default function TaskDetailDrawer({ onChanged }: Props) {
     return () => window.removeEventListener(DATA_CHANGED_EVENT, onDataChanged)
   }, [taskId])
 
-  async function patch(changes: Partial<Task>, message?: string) {
+  async function patch(changes: Partial<TaskPayload>, message?: string) {
     if (!task) return
     setError(null)
     try {

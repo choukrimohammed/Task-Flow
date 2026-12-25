@@ -16,7 +16,7 @@ vi.mock('../api/client', () => ({
   },
 }))
 
-const project = { id: 1, name: 'Website', description: null, created_at: '2026-01-01' }
+const project = { id: 1, name: 'Website', description: null, created_at: '2026-01-01', start_date: '2026-01-01', target_date: '2026-12-31', status: 'active', color: '#5E6AD2' }
 const task: Task = {
   id: 7,
   title: 'Ship dashboard',
@@ -25,6 +25,12 @@ const task: Task = {
   priority: 'high',
   due_date: '2026-12-30',
   project_id: 1,
+  start_date: '2026-01-01',
+  estimate_minutes: 120,
+  tags: 'ui,priority',
+  archived: false,
+  position: 1,
+  completed_at: null,
   created_at: '2026-01-01',
   updated_at: '2026-01-02',
 }

@@ -235,9 +235,43 @@ const views: { key: typeof view; label: string; count: number }[] = [
             selectedId={selectedId}
           />
         )}
-        {view === 'board' && <div className="p-8 text-center text-slate-500">Board view – drag tasks to change status – coming soon</div>}
-        {view === 'calendar' && <div className="p-8 text-center text-slate-500">Calendar view – drag task onto a day to set due date – coming soon</div>}
-        {view === 'timeline' && <div className="p-8 text-center text-slate-500">Timeline view – horizontal bar layout – coming soon</div>}
+        {view === 'board' && (
+        <div className="p-8 text-center text-slate-500">
+          <svg className="mx-auto mb-3 h-12 w-12 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-label="Board">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="9" y1="21" x2="9" y2="9"/>
+          </svg>
+          <h4 className="text-sm font-medium text-slate-700">Board view</h4>
+          <p className="text-xs text-slate-400 mt-1">Drag tasks between columns to change status</p>
+        </div>
+      )}
+      {view === 'calendar' && (
+        <div className="p-8 text-center text-slate-500">
+          <svg className="mx-auto mb-3 h-12 w-12 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-label="Calendar">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="6" x2="12" y2="12"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <h4 className="text-sm font-medium text-slate-700">Calendar view</h4>
+          <p className="text-xs text-slate-400 mt-1">Drag task onto a day to set due date</p>
+        </div>
+      )}
+      {view === 'timeline' && (
+        <div className="p-8 text-center text-slate-500">
+          <svg className="mx-auto mb-3 h-12 w-12 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-label="Timeline">
+            <line x1="4" y1="2" x2="20" y2="2"/>
+            <line x1="10" y1="8" x2="10" y2="12"/>
+            <line x1="14" y1="8" x2="14" y2="12"/>
+            <line x1="18" y1="12" x2="18" y2="8"/>
+            <line x1="6" y1="12" x2="6.01" y2="12"/>
+            <line x1="10" y1="18" x2="10" y2="20"/>
+            <line x1="14" y1="18" x2="14" y2="20"/>
+          </svg>
+          <h4 className="text-sm font-medium text-slate-700">Timeline view</h4>
+          <p className="text-xs text-slate-400 mt-1">Horizontal bar layout of tasks over time</p>
+        </div>
+      )}
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 text-[11px] text-slate-400">
           <span><kbd className="font-mono text-slate-500">J / K</kbd> select</span>
           <span><kbd className="font-mono text-slate-500">↵</kbd> details</span>

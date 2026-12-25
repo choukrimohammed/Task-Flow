@@ -48,7 +48,7 @@ export default function DashboardPage() {
     try { await api.updateTask(task.id, { status }); load(); notify('Status updated', 'info') } catch (e) { const msg = e instanceof Error ? e.message : 'Failed to update task'; setError(msg); notify(msg, 'error') }
   }
 
-  if (error && !stats) return <div className="text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-4 shadow-card">{error}</div>
+if (error && !stats) return <div className="text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-4 shadow-card">{error}</div>
   if (!stats) return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-[240px] rounded-xl" />)}</div>

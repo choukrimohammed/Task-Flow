@@ -5,6 +5,10 @@ export interface Project {
   id: number
   name: string
   description: string | null
+  start_date: string | null
+  target_date: string | null
+  status: string
+  color: string | null
   created_at: string
 }
 
@@ -16,6 +20,12 @@ export interface Task {
   priority: TaskPriority
   due_date: string | null
   project_id: number
+  start_date: string | null
+  estimate_minutes: number | null
+  tags: string | null
+  archived: boolean
+  position: number
+  completed_at: string | null
   created_at: string
   updated_at: string
 }
@@ -36,6 +46,10 @@ export interface DashboardStats {
 export interface ProjectPayload {
   name: string
   description?: string | null
+  start_date?: string | null
+  target_date?: string | null
+  status?: string
+  color?: string
 }
 
 export interface TaskPayload {
@@ -45,4 +59,8 @@ export interface TaskPayload {
   priority: TaskPriority
   due_date?: string | null
   project_id: number
+  estimate_minutes?: number
+  tags?: string
+  archived?: boolean
+  position?: number
 }

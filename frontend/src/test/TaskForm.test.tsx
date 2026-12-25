@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import TaskForm from '../components/TaskForm'
 
-const projects = [{ id: 1, name: 'Project One', description: null, created_at: '2026-01-01T00:00:00' }]
+const projects = [{ id: 1, name: 'Project One', description: null, created_at: '2026-01-01T00:00:00', start_date: '2026-01-01', target_date: '2026-12-31', status: 'active', color: '#5E6AD2' }]
 
 describe('TaskForm', () => {
   it('submits a new task', async () => {

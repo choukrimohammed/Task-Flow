@@ -9,6 +9,10 @@ TaskPriority = Literal["low", "medium", "high"]
 class ProjectBase(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     description: str | None = None
+    start_date: date | None = None
+    target_date: date | None = None
+    status: str = "active"
+    color: str | None = None
 
 
 class ProjectCreate(ProjectBase):
@@ -18,6 +22,10 @@ class ProjectCreate(ProjectBase):
 class ProjectUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     description: str | None = None
+    start_date: date | None = None
+    target_date: date | None = None
+    status: str | None = None
+    color: str | None = None
 
 
 class ProjectOut(ProjectBase):
@@ -25,6 +33,10 @@ class ProjectOut(ProjectBase):
 
     id: int
     created_at: datetime
+    start_date: date | None
+    target_date: date | None
+    status: str
+    color: str | None
 
 
 class TaskBase(BaseModel):
@@ -34,6 +46,11 @@ class TaskBase(BaseModel):
     priority: TaskPriority = "medium"
     due_date: date | None = None
     project_id: int
+    start_date: date | None = None
+    estimate_minutes: int | None = None
+    tags: str | None = None
+    archived: bool = False
+    position: int = 0
 
 
 class TaskCreate(TaskBase):
@@ -47,6 +64,11 @@ class TaskUpdate(BaseModel):
     priority: TaskPriority | None = None
     due_date: date | None = None
     project_id: int | None = None
+    start_date: date | None = None
+    estimate_minutes: int | None = None
+    tags: str | None = None
+    archived: bool = False
+    position: int | None = None
 
 
 class TaskOut(BaseModel):
@@ -59,7 +81,13 @@ class TaskOut(BaseModel):
     priority: TaskPriority
     due_date: date | None
     project_id: int
-    created_at: datetime
+    start_date: date | None
+    estimate_minutes: int | None
+    tags: str | None
+    archived: bool
+    position: int
+    completed_at: date | None
+    created_at: datetime | None = None
     updated_at: datetime
 
 

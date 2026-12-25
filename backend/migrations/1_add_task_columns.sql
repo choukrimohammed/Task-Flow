@@ -1,0 +1,46 @@
+-- SQLite migration script for TaskFlow backend
+-- Adds additive fields to existing tables and creates Cycle/Milestone tables
+-- Run: .venv\Scripts\python.exe -c "
+-- import sqlite3
+-- import os
+-- db_path = r'C:\AI\projects\my_first_project\backend\app.db'
+-- conn = sqlite3.connect(db_path)
+-- -- Add columns to Task table
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN start_date DATE')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN priority VARCHAR(20) DEFAULT \"medium\"')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN estimate_minutes INTEGER')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN tags TEXT')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN archived INTEGER DEFAULT 0')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN position INTEGER DEFAULT 0')
+-- cursor.execute('ALTER TABLE tasks ADD COLUMN completed_at DATE')
+-- -- Add columns to Project table
+-- cursor.execute('ALTER TABLE projects ADD COLUMN start_date DATE')
+-- cursor.execute('ALTER TABLE projects ADD COLUMN target_date DATE')
+-- cursor.execute('ALTER TABLE projects ADD COLUMN status VARCHAR(20) DEFAULT \"active\"')
+-- cursor.execute('ALTER TABLE projects ADD COLUMN color VARCHAR(7)')
+-- -- Create Cycle table
+-- cursor.execute('''
+-- CREATE TABLE cycles (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     name TEXT NOT NULL,
+--     start DATE NOT NULL,
+--     end DATE NOT NULL,
+--     repeat_every INTEGER DEFAULT 1,
+--     task_ids TEXT DEFAULT '[]',
+--     project_id INTEGER,
+--     FOREIGN KEY (project_id) REFERENCES projects(id)
+-- )
+-- ''')
+-- -- Create Milestone table
+-- cursor.execute('''
+-- CREATE TABLE milestones (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     name TEXT NOT NULL,
+--     project_id INTEGER NOT NULL,
+--     target_date DATE NOT NULL,
+--     description TEXT
+-- )
+-- ''')
+-- conn.commit()
+-- conn.close()
+-- print('Migration applied successfully')
