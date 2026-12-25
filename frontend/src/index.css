@@ -26,11 +26,11 @@
 }
 
 @layer components {
-  .tf-panel {
+.tf-panel {
     @apply rounded-xl border bg-white;
-    border-color: rgb(var(--tf-border) / 0.72);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(15 23 42 / 0.03);
-  }
+    border-color: rgb(var(--tf-border) / 0.8);
+    /* subtle 1px hairline only; no inset shadow */
+}
   .tf-input {
     @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 transition-colors;
   }
@@ -167,12 +167,13 @@ html[data-accent='emerald'] {
 .tf-sidebar {
   background-color: rgb(var(--tf-sidebar-bg));
   color: rgb(var(--tf-sidebar-ink));
-  border-right: 1px solid rgb(var(--tf-sidebar-border));
+  border-right: 1px solid rgb(var(--tf-sidebar-border) / 0.5);
+  /* subtle separator */
 }
 .tf-sidebar .tf-sidebar-muted { color: rgb(var(--tf-sidebar-muted)); }
 .tf-sidebar .tf-sidebar-active { background-color: rgb(var(--tf-sidebar-active)); }
 .dark .tf-panel {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.2);
+  /* no inset shadow – rely on border only */
 }
 .dark [class*='bg-[#e9effd]'] { background-color: #162747 !important; }
 .dark [class*='bg-[#d9e4fb]'] { border-color: #243a63 !important; }
