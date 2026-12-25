@@ -24,8 +24,9 @@ export default function TasksPage() {
     priority: searchParams.get('priority') ?? '',
   })
   const [projectId, setProjectId] = useState(searchParams.get('project') ?? '')
-  const [view, setView] = useState<'all' | 'active' | 'overdue' | 'high' | 'done'>(() => {
+  const [view, setView] = useState<'list' | 'board' | 'calendar' | 'timeline' | 'all' | 'active' | 'overdue' | 'high' | 'done'>(() => {
     const v = searchParams.get('view')
+    if (v === 'list' || v === 'board' || v === 'calendar' || v === 'timeline') return v
     if (v === 'active' || v === 'overdue' || v === 'high' || v === 'done') return v
     return searchParams.get('overdue') === '1' ? 'overdue' : 'all'
   })
@@ -61,10 +62,11 @@ export default function TasksPage() {
     setSearchParams(params, { replace: true })
   }, [searchParams, setSearchParams])
 
-  function changeView(next: typeof view) {
+function changeView(next: typeof view) {
     setView(next)
     setSelectedId(null)
-    updateUrl({ view: next === 'all' ? null : next, overdue: null })
+    // when switching to a non-list view, clear overdue filter
+    updateUrl({ view: next === 'all' || next === 'list' ? null : next, overdue: null })
   }
 
   function handleFilterChange(next: { q: string; status: string; priority: string }) {
@@ -95,12 +97,16 @@ export default function TasksPage() {
     try { await updateTask(task.id, { priority }); notify('Priority updated', 'info') } catch (e) { const msg = e instanceof Error ? e.message : 'Failed to update task'; setActionError(msg); notify(msg, 'error') }
   }
 
-  const views: { key: typeof view; label: string; count: number }[] = [
+const views: { key: typeof view; label: string; count: number }[] = [
     { key: 'all', label: 'All', count: tasks.length },
     { key: 'active', label: 'Active', count: tasks.filter(t => t.status !== 'done').length },
     { key: 'overdue', label: 'Overdue', count: tasks.filter(t => isOverdue(t.due_date, t.status)).length },
     { key: 'high', label: 'High priority', count: tasks.filter(t => t.priority === 'high' && t.status !== 'done').length },
     { key: 'done', label: 'Done', count: tasks.filter(t => t.status === 'done').length },
+    { key: 'list', label: 'List', count: tasks.length },
+    { key: 'board', label: 'Board', count: tasks.length },
+    { key: 'calendar', label: 'Calendar', count: tasks.length },
+    { key: 'timeline', label: 'Timeline', count: tasks.length },
   ]
 
   const filtered = tasks.filter(t => {
@@ -202,6 +208,20 @@ export default function TasksPage() {
           </div>
         )}
 
+        <div className="flex flex-col sm:flex-row items-center gap-3 mb-4">
+          <span className="text-xs font-medium text-slate-500">View:</span>
+        {['list', 'board', 'calendar', 'timeline'].map(v => (
+            <button
+              key={v}
+              onClick={() => changeView(v as typeof view)}
+              className={`rounded-md px-2 py-1 text-[10px] font-medium transition-colors ${view === v ? 'bg-brand-50 text-brand-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'}`}
+            >
+              {v === 'list' ? 'L' : v === 'board' ? 'B' : v === 'calendar' ? 'C' : 'T'}
+            </button>
+          ))}
+        <span className="ml-2 text-xs font-medium text-slate-500 sm:hidden">1=List, 2=Board, 3=Calendar, 4=Timeline, Cmd+B list/board</span>
+        </div>
+
         {loading ? <div className="space-y-2 py-4">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-11 w-full" />)}</div> : (
           <TaskList
             tasks={visible}
@@ -215,6 +235,9 @@ export default function TasksPage() {
             selectedId={selectedId}
           />
         )}
+        {view === 'board' && <div className="p-8 text-center text-slate-500">Board view – drag tasks to change status – coming soon</div>}
+        {view === 'calendar' && <div className="p-8 text-center text-slate-500">Calendar view – drag task onto a day to set due date – coming soon</div>}
+        {view === 'timeline' && <div className="p-8 text-center text-slate-500">Timeline view – horizontal bar layout – coming soon</div>}
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 text-[11px] text-slate-400">
           <span><kbd className="font-mono text-slate-500">J / K</kbd> select</span>
           <span><kbd className="font-mono text-slate-500">↵</kbd> details</span>
